@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page Replacement Simulator (FIFO / LRU / OPT)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Page Replacement Simulator</h1>
+      <p>Compare FIFO, LRU, and Optimal </p>
+    </header>
+
+    <section class="card">
+      <h2>Inputs</h2>
+
+      <label>Reference string (space/comma separated)</label>
+      <textarea id="refInput" rows="3" placeholder="Example: 0 1 2 3 0 1 4 0 1 2 3 4"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label>Frames</label>
+          <input id="framesInput" type="number" min="1" max="20" value="3" />
+        </div>
+
+        <div class="col">
+          <label>Show step-by-step table?</label>
+          <select id="showSteps">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No (summary only)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btnRow">
+        <button id="runBtn">Simulate</button>
+        <button id="demoBtn" class="secondary">Load Demo</button>
+        <button id="clearBtn" class="secondary">Clear</button>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <div id="summary"></div>
+    </section>
+
+    <section class="card">
+      <h2>Details</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="fifo">FIFO</button>
+        <button class="tab" data-tab="lru">LRU</button>
+        <button class="tab" data-tab="opt">Optimal</button>
+      </div>
+
+      <div id="fifo" class="panel active"></div>
+      <div id="lru" class="panel"></div>
+      <div id="opt" class="panel"></div>
+    </section>
+
+    <footer>
+      <small>Tip: Try different frame sizes to compare fault rates.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
